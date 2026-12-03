@@ -1,0 +1,26 @@
+@model Category
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+@section Breadcrumbs {
+    <li class="breadcrumb-item"><a asp-action="Index">Cuisines</a></li>
+    <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+}
+
+<h1 class="mb-1">@Model.Icon @Model.Name</h1>
+<p class="text-muted">@Model.Restaurants.Count restaurants</p>
+
+@if (Model.Restaurants.Count == 0)
+{
+    <div class="alert alert-info">No restaurants in this cuisine yet.</div>
+}
+
+<div class="row g-3">
+    @foreach (var r in Model.Restaurants)
+    {
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <partial name="~/Views/Restaurants/_RestaurantCard.cshtml" model="r" />
+        </div>
+    }
+</div>
