@@ -1,0 +1,54 @@
+@model IReadOnlyList<TaskManagementSystem.BLL.DTOs.DashboardWidgetDto>
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["Section"] = "Home";
+    var visible = Model.Where(w => w.IsVisible).ToList();
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/workspace.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/automation.css" asp-append-version="true" />
+}
+
+<partial name="_Alerts" />
+
+<div class="page-head align-items-center">
+    <div>
+        <div class="page-eyebrow">Home / Dashboard</div>
+        <h1 class="page-title">Welcome to TaskFlow</h1>
+    </div>
+    <a asp-controller="Dashboard" asp-action="Customize" class="btn-tf-light"><i class="bi bi-sliders"></i>Customize</a>
+</div>
+
+<section class="panel p-4 mb-4">
+    <p class="mb-1">You are signed in as <strong>@User.Identity?.Name</strong>.</p>
+    <p class="text-secondary mb-0">Press <kbd>?</kbd> to see the keyboard shortcuts.</p>
+</section>
+
+@if (visible.Count == 0)
+{
+    <section class="panel settings-card">
+        <div class="empty-state">
+            <div class="empty-icon"><i class="bi bi-grid"></i></div>
+            <strong>All widgets are hidden</strong>
+            <p class="panel-sub">Use Customize to choose what you want to see here.</p>
+        </div>
+    </section>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var w in visible)
+        {
+            <div class="col-md-6 col-xl-4">
+                <section class="panel p-4 h-100">
+                    @* TODO: fill each widget with its real data when tasks, sprints and time entries have screens *@
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <span class="rule-icon"><i class="bi @DisplayNames.WidgetIcon(w.WidgetType)"></i></span>
+                        <h2 class="panel-title mb-0">@DisplayNames.Widget(w.WidgetType)</h2>
+                    </div>
+                    <p class="panel-sub mb-0">Nothing to show yet.</p>
+                </section>
+            </div>
+        }
+    </div>
+}
